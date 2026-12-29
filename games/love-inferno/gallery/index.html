@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170f1c">
+  <meta name="description" content="Watch Rin fight through Hell with four weapon builds. Love Inferno is a single-player roguelite FPS in development at Izaina.">
+  <title>Love Inferno · 狱火情书 · IZAINA</title>
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link rel="stylesheet" href="./inferno.css">
+  <script defer src="../../../assets/scene.js"></script>
+  <script defer src="./weapons.js"></script>
+</head>
+<body class="descent">
+  <header class="mast">
+    <a class="brand" href="../../../" aria-label="Izaina"><img src="../../../assets/mark.svg" width="34" height="34" alt="">Izaina</a>
+    <a class="back" href="../../../#games" data-zh="全部游戏">All games</a>
+    <button type="button" class="lang" data-lang hidden>中文</button>
+  </header>
+  <main>
+    <section class="intro">
+      <h1><img src="../../../assets/inferno-logo.webp" alt="狱火情书 · Love Inferno" width="2400" height="1260"></h1>
+      <p data-zh="医院把月的戒指装进了遗物袋。可电话里，凛还听得到她的声音，还有下一站的站名。">The hospital returned Tsuki’s ring. Now Rin can hear her on the phone, and a voice announcing the next stop in Hell.</p>
+      <p class="status" data-zh="单人第一人称射击 · 开发中">Single-player FPS · In development</p>
+    </section>
+    <figure>
+      <div class="screen">
+        <video controls muted playsinline preload="none" width="1280" height="720"
+          aria-labelledby="clip-caption" poster="./footage/embers.webp" src="./footage/embers.mp4">
+          <a href="./footage/embers.mp4" data-zh="观看实机">Watch gameplay</a>
+        </video>
+        <button type="button" class="play" hidden>
+          <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M8 4 35 20 8 36Z"/></svg>
+          <span data-zh="播放实机">Watch gameplay</span>
+        </button>
+      </div>
+      <div class="choices" role="group" aria-labelledby="clip-caption">
+        <a href="./footage/embers.mp4" data-gun="embers" aria-current="true">
+          <img src="./embers.png" width="800" height="420" alt=""><span data-zh="赤潮">Red Tide</span>
+        </a>
+        <a href="./footage/duet.mp4" data-gun="duet">
+          <img src="./duet.png" width="800" height="420" alt=""><span data-zh="破晓">Daybreak</span>
+        </a>
+        <a href="./footage/wings.mp4" data-gun="wings">
+          <img src="./wings.png" width="800" height="420" alt=""><span data-zh="蜂群">Swarm</span>
+        </a>
+        <a href="./footage/fork.mp4" data-gun="fork">
+          <img src="./fork.png" width="800" height="420" alt=""><span data-zh="雷切">Raikiri</span>
+        </a>
+      </div>
+      <figcaption id="clip-caption" aria-live="polite" aria-atomic="true">
+        <span data-desc="embers" data-zh="转管机枪连射十发，点燃前排。着火的恶魔倒下时，火会传给身边的同伴。">Hold the trigger for ten rounds to set a demon on fire. Kill it to spread the flames.</span>
+        <span data-desc="duet" hidden data-zh="霰弹枪一次打出十六颗弹丸。装满两管，第一枪命中就会引爆。">Fire sixteen pellets at once. The first blast from a full shotgun explodes on impact.</span>
+        <span data-desc="wings" hidden data-zh="装上分流器，腰射时两枚小火箭向外散开。举枪瞄准，火力就在准星处汇合。">Split the rockets from the hip to catch two flanks. Aim down the sights to bring them together.</span>
+        <span data-desc="fork" hidden data-zh="蓄力后，磁轨炮同时射出三束电流。用中间威力最强的一束打穿重甲。">Charge the railgun to fire three beams. Line up the toughest demon with the stronger middle beam.</span>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>

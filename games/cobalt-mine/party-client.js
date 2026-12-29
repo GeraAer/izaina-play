@@ -1,0 +1,1 @@
+export function createPartyClient(){return {stop(){},destroy(){}}}

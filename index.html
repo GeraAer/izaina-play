@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110f1d">
+  <meta name="description" content="Independent games by Izaina. Play Cobalt Depths and the Love Inferno prototype in your browser.">
+  <title>IZAINA · Love Inferno &amp; Cobalt Depths</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/type/Inscription.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/scene.js"></script>
+</head>
+<body class="home">
+  <a class="skip" href="#games" data-zh="跳至游戏">Skip to games</a>
+  <header class="mast">
+    <a class="brand" href="./" aria-label="Izaina"><img src="./assets/mark.svg" alt="" width="34" height="34">Izaina</a>
+    <button type="button" class="lang" data-lang hidden>中文</button>
+  </header>
+  <main class="shelf" id="games">
+    <div class="gate">
+      <canvas id="world" aria-hidden="true"></canvas>
+      <h1><span class="ornament"></span>IZAINA<span class="ornament"></span></h1>
+    </div>
+    <div class="worlds">
+      <a class="portal inferno" href="./games/love-inferno/">
+        <span class="cover">
+          <img class="painting" src="./assets/inferno-cover.webp" width="1672" height="941" fetchpriority="high" alt="">
+          <img class="inferno-title" src="./assets/inferno-logo.webp" width="2400" height="1260" alt="狱火情书 · Love Inferno">
+        </span>
+        <span class="entry">
+          <span class="type" data-zh="第一人称射击 · 可玩原型">Roguelite FPS · Playable prototype</span>
+          <strong><span data-zh="在线试玩">Play prototype</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14 14 2M4 2h10v10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></strong>
+        </span>
+      </a>
+      <a class="portal cobalt" href="./games/cobalt-mine/">
+        <span class="cover">
+          <img class="painting" src="./assets/cobalt-depths-cover.webp" width="1672" height="941" alt="钴芒矿井 · Cobalt Depths">
+        </span>
+        <span class="entry">
+          <span class="type" data-zh="地牢搜打撤 · 中文版">Dungeon extraction · Chinese</span>
+          <strong><span data-zh="在线游玩">Play in browser</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14 14 2M4 2h10v10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></strong>
+        </span>
+      </a>
+    </div>
+  </main>
+  <footer class="end"><img src="./assets/mark.svg" width="24" height="24" alt=""></footer>
+</body>
+</html>

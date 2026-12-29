@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081322">
+  <title>钴芒矿井 · 单人版 | Izaina</title>
+  <link rel="preload" href="./fonts/pixel-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/han.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/digits.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./ui.css">
+  <link rel="stylesheet" href="./ui/relics.css">
+  <link rel="stylesheet" href="./ui/market.css">
+  <link rel="stylesheet" href="./ui/armory.css">
+  <link rel="stylesheet" href="./ui/arsenal.css">
+  <link rel="stylesheet" href="./ui/pack.css">
+  <link rel="icon" href="./sigil.svg">
+<meta name="description" content="Izaina 方块地牢搜打撤。夺回神器、守住蓝门，在浏览器免费开玩。进度保存在本机。"><link rel="stylesheet" href="./ui/thumbs.css"></head>
+<body>
+  <canvas id="world" aria-label="矿井"></canvas>
+  <div id="shade"></div>
+  <header id="top">
+    <div class="brand" title="Izaina · Cobalt Depths"><img src="./sigil.svg" alt="">IZAINA <span>/ BTC</span></div>
+    <nav aria-label="营地">
+      <button id="visitHome" aria-label="家园" title="家园　H"><svg aria-hidden="true" viewBox="0 0 20 18"><path fill="#ffe39b" d="M8 0h4v2h3v2h2v2h2v3h-3v8H4V9H1V6h2V4h2V2h3z"/><path fill="#b1512c" d="M8 2h4v2h3v2h2v2h-3V7h-2V5H8v2H6v1H3V6h2V4h3z"/><path fill="#512e30" d="M8 11h4v6H8zM5 9h2v2H5zm8 0h2v2h-2z"/></svg><span>家园</span></button>
+      <button id="account">本机仓库</button>
+      <button id="openPack" title="营地背包　B" aria-label="营地背包">背包</button>
+      <button id="board" aria-label="本机纪录">本机纪录</button>
+      <button id="help" aria-label="操作">操作</button>
+      <button id="gear" aria-label="设置">设置</button>
+    </nav>
+  </header>
+  <main id="lobby">
+    <h1><img src="./ui/title.svg" width="453" height="121" alt="钴芒矿井"></h1>
+    <div class="subtitle" lang="en"><i></i>COBALT DEPTHS<i></i></div>
+    <p id="intro">沿金梯上五层，夺回<strong>命名神器</strong>。<br>在<strong>蓝门</strong>守满 <b>3</b> 秒，带走这趟收获。</p>
+    <button id="lastNight" type="button" aria-haspopup="dialog"></button>
+    <div id="choice">
+      <div id="campArms"><button id="arms" aria-haspopup="dialog" title="打开武器库 · T">武器库</button><button id="warrant" aria-haspopup="dialog">
+         <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M1 2h2v2h4v2h3v2h4V6h3V4h4V2h2v8h-2v6h-2v2h-3v2h-2v2h-4v-2H8v-2H5v-2H3v-6H1z"/><path fill="#321e2a" d="M4 8h3v1h4v6H6v-2H4zm16 0h-3v1h-4v6h5v-2h2zM11 16h2v3h-2z"/><path fill="#fffce2" d="M7 10h2v3H7zm8 0h2v3h-2z"/></svg>
+         <span>追猎令</span></button></div>
+      <div id="camp" hidden role="group" aria-label="出击准备">
+        <div id="firstBrief"></div>
+        <button id="homestead" aria-haspopup="dialog">家园集市</button>
+        <button id="loadout" aria-haspopup="dialog">整备</button>
+        <button id="tailor" aria-haspopup="dialog" title="防具间 · 试穿八套防具"><svg width="19" height="18" viewBox="0 0 19 18" aria-hidden="true"><path fill="#e7ab66" d="M3 1h4v2h5V1h4v2h2v4h-3v8h-4v2H8v-2H4V7H1V3h2z"/><path fill="#663f35" d="M5 3h2v2h5V3h2v4H5zm1 5h7v6H6z"/><path fill="#98ffe3" d="M8 8h3v2h2v2h-2v2H8v-2H6v-2h2z"/></svg>防具</button>
+        <button id="railStation" aria-haspopup="dialog">调车站</button>
+        <button id="squad" aria-haspopup="dialog">743 银币挑战</button>
+      </div>
+      <div id="inlay"><div id="modes" role="group" aria-label="勘探模式">
+        <button data-mode="rush" class="on">速掘 <b>04:00</b></button>
+        <button data-mode="mine">标准 <b>20:00</b></button>
+      </div><button id="stoneCase" aria-haspopup="dialog">矿心</button></div>
+      <div id="itinerary"><div id="tiers" role="group" aria-label="矿层等级"></div>
+        <button id="trail" aria-haspopup="dialog">选路线</button><button type="button" id="openCamp">完整营地</button></div>
+      <div class="row">
+        <button id="airship" title="登上坠星号 · 浮空远航" aria-haspopup="dialog">
+          <svg width="31" height="28" viewBox="0 0 32 28" fill="currentColor" aria-hidden="true">
+            <path d="M14 0h2v18h-2zM2 19h29v2h-3v2h-3v2H8v-2H5v-2H2zM6 27h19v1H6z"/>
+            <path fill="#fff6cc" d="M12 4v13H1v-2h3v-3h2V9h3V6h2V4zm6-2h2v3h3v3h2v3h2v3h2v3H18z"/>
+            <path fill="#ff8d35" d="M18 2h10v2h-3v2h-7zM8 19h4v2H8zm12 0h4v2h-4z"/>
+          </svg>远航</button>
+        <button id="go" class="primary" data-pad-default>进入矿井</button>
+        <button id="demo" aria-label="演示" title="演示">演示</button>
+      </div>
+      <div class="caption" id="status">正在读取本机存档</div>
+    </div>
+  </main>
+  <div id="gearSummary" hidden></div>
+  <aside id="padHint">
+    <span><kbd>A</kbd> 确定</span>
+    <span><kbd class="pad-x">X</kbd> 操作</span>
+    <span><kbd class="pad-y">Y</kbd> 设置</span>
+  </aside>
+  <div id="hint" role="status"></div>
+  <canvas id="hud" hidden aria-label="战斗信息"></canvas>
+  <div id="cinema" hidden>
+    <span id="cutTitle">BTC DUNGEON　 /　 钴芒矿井</span>
+    <div id="reviewBar" hidden>
+      <output id="reviewTime"></output>
+      <button id="playClip" data-pad-default>暂停</button>
+      <button id="clipSpeed">1×</button>
+      <button id="clipAngle">跟随</button>
+      <i id="clipProgress"></i>
+    </div>
+    <div id="cinemaActions">
+      <button id="variant">切换至首领战</button>
+      <button id="endDemo" aria-label="退出演示">退出演示 <kbd>Esc</kbd></button>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="panel-title">
+    <div class="rule"></div>
+    <button id="close" aria-label="关闭"></button>
+    <div id="modalNotice" role="status"></div>
+    <section id="panel"></section>
+    <aside id="modalHint"><span><kbd>A</kbd><i>输入 / </i>确定</span><span><kbd class="pad-b">B</kbd> 返回</span><span>LB / RB 切换</span><span>右摇杆滚动</span></aside>
+  </dialog>
+  <div id="fatal" role="alert" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

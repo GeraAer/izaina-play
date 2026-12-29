@@ -1,0 +1,176 @@
+/* The gear rack, its field choices and the recovered night-shift log. */
+#modal:has(#relicPanel,#nightBook) {width:min(48em,94vw)}
+.path-0 {--shine:#ffbc87;--glow:#bc572f40}
+.path-1 {--shine:#91f3c5;--glow:#147d643f}
+.path-2 {--shine:#bfc4ff;--glow:#775bcb40}
+.relic-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.84em}
+#nightBook .relic-grid[hidden]{display:none}
+#nightBook .book-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;margin-bottom:.74em}
+#nightBook .book-tabs button{margin:0;padding:.42em .15em;font-size:.88em;white-space:normal}
+#nightBook .book-tabs button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+@media(max-width:520px){#nightBook .book-tabs button{font-size:.81em}}
+#panel .relic-quote {
+  padding:.76em 1em;margin:0 0 1.17em;
+  color:#d8e6ed;line-height:1.65;background:#081827aa;border-left:3px solid var(--gold);
+}
+.relic-quote b {margin-right:1em;color:var(--gold);white-space:nowrap}
+#panel .relic-card,#panel .book-slot {
+  background:radial-gradient(ellipse at top,var(--glow),transparent 81%),#0a1b2b;
+  border-top:2px solid var(--shine);margin:0;letter-spacing:.02em;
+}
+#panel :is(.relic-card,.book-slot):is(:hover,:focus-visible,.pad-focus,.reading) {
+  border-color:var(--shine);background-color:#183248;
+  box-shadow:inset 0 -2px var(--shine),0 0 1em var(--glow);
+}
+#panel .relic-card {
+  display:flex;flex-direction:column;padding:1.1em .95em .94em;gap:.44em;
+  min-height:16.4em;white-space:normal;justify-content:flex-start;
+}
+.relic-card strong {font:800 1.24em/1.3 var(--sans);letter-spacing:.05em;color:var(--cream)}
+.relic-class {font:700 .96em/1.25 var(--sans);color:var(--shine);letter-spacing:.18em}
+.relic-card svg {width:3.75em;margin:.3em 0;filter:drop-shadow(0 .22em #051320)}
+.relic-effect {color:#d7e7f2;text-wrap:balance;font:500 1em/1.55 var(--type)}
+.relic-flag {margin-top:auto;color:var(--shine);font-size:.87em}
+.relic-footer,.relic-line {display:flex;align-items:center;justify-content:space-between;gap:.8em}
+.relic-footer {margin-top:1.16em}
+.relic-footer b,.relic-line b {color:var(--gold);white-space:nowrap}
+#panel .relic-footer p {margin:.2em 0 0;line-height:1.5}
+#panel .relic-footer button {margin:0}
+#panel #openBook {margin:0;gap:.6em;color:var(--cream);padding-inline:.85em}
+#panel #openBook b {font:700 1em/1.4 var(--type);color:var(--sea)}
+#panel #openBook svg {width:1.38em;flex:none}
+#panel #openBook span:last-child {font:600 1.5em/.7 var(--type);color:var(--dust)}
+#panel .book-slot {padding:.52em .78em;gap:.7em;justify-content:start}
+.book-slot svg {width:2.15em;filter:drop-shadow(0 .12em #020d19)}
+.book-slot:not(.found) svg {filter:grayscale(1);opacity:.66}
+.book-slot b {color:#8397a8;margin-left:auto}
+.book-slot.found b {color:var(--shine)}
+#pageDetail {margin-top:1.2em;padding:.8em 1.15em;background:#0614219c;min-height:7.5em}
+#panel #pageDetail p {margin:.5em 0 0;line-height:1.5}
+#panel #pageDetail p:last-child {color:var(--cream)}
+.relic-report,.relic-inventory {margin-block:.8em}
+.relic-inventory {border-top:1px solid #55718972;padding-top:.8em}
+.relic-item {display:flex;gap:.7em;align-items:center;font-size:.93em;margin-bottom:.63em}
+.relic-item svg {width:1.7em;flex:none}
+.relic-item b {flex:0 0 4.2em;color:var(--shine)}
+.relic-item span {color:#d4e3ed}
+.relic-line {font-size:.94em;line-height:1.5;color:#c7e4f2}
+.relic-line span {text-align:right}
+#panel .relic-report p {margin:.46em 0;line-height:1.6}
+#panel .relic-report #openBook {display:flex;width:100%;padding-block:.48em;justify-content:flex-start}
+#panel .relic-report #openBook b {margin-left:auto}
+#panel:has(.relic-report) .debrief #return {margin:0}
+#modal:has(.relic-report,.relic-inventory) {width:min(43em,94vw)}
+#modal:has(.relic-report,.relic-inventory) .stat {padding-block:.39em}
+#modal:has(.relic-report,.relic-inventory) .bag {margin-block:.8em}
+#panel .relic-line #claimRelic {margin:0}
+#panel #kitPanel #silverTrial {
+  margin:0;padding:.34em .84em;color:var(--gold);border-color:#ad8759;
+  font:700 .98em/1.32 var(--type);letter-spacing:.02em;background-color:#49301e;
+}
+#panel #kitPanel .brief:has(#silverTrial) {margin-top:0;gap:.55em}
+#panel #silverPanel .stat b {white-space:normal}
+@media(max-width:520px){
+  #panel #kitPanel .brief:has(#silverTrial) {flex-wrap:wrap}
+  #panel #kitPanel #silverTrial {order:3;flex-basis:100%}
+}
+@media(max-height:460px) and (min-width:546px){
+  #panel #kitPanel .brief:has(#silverTrial) {position:static}
+}
+/* Retain full-sized text on TV. Share the available width between stats,
+   and keep the controls and the selected clue together on screen. */
+@media(min-width:870px) and (min-height:540px){
+  .tv #modal:has(.silver-report,#silverPanel) {padding-block:.86em;width:min(47em,92vw)}
+  .tv #panel:has(.silver-report) {display:grid;grid-template-columns:1fr 1fr;column-gap:1.55em}
+  .tv #panel:has(.silver-report)>:not(.stat) {grid-column:1/-1}
+  .tv #panel:has(.silver-report)>.stat {padding-block:.27em}
+  .tv #panel:has(.silver-report)>p {margin-block:.3em}
+  .tv #panel:has(.silver-report) .debrief {margin:.6em 0 .3em}
+  .tv #panel:has(.silver-report)>.bag {margin-block:.72em}
+  .gamepad.tv #modal:has(.silver-report,#silverPanel) #modalHint {margin-top:.68em;padding-top:.54em}
+  .tv #modal:has(#relicPanel,#nightBook,#kitPanel,.relic-inventory,.relic-report) {padding-block:.86em}
+  .tv #panel:has(#relicPanel,#nightBook,#kitPanel,.relic-inventory,.relic-report) .panel-head {
+    margin-bottom:.58em;padding-bottom:.49em;
+  }
+  .gamepad.tv #modal:has(#relicPanel,#nightBook,#kitPanel,.relic-inventory,.relic-report) #modalHint {
+    margin-top:.78em;padding-top:.66em
+  }
+  .tv #panel #nightBook .relic-grid {gap:.62em}
+  .tv #panel #nightBook .book-slot {padding-block:.36em}
+  .tv #nightBook .book-slot svg {width:1.95em}
+  .tv #panel #nightBook .relic-quote {padding-block:.49em;margin-bottom:.76em}
+  .tv #nightBook #pageDetail {margin-top:.72em;min-height:5.9em;padding-block:.51em}
+  .tv #pageDetail p {margin-top:.27em}
+  .tv #nightBook .relic-footer {margin-top:.61em}
+  .tv #kitPanel .brief {margin-bottom:.67em}
+  .tv #kitPanel .kit {padding-block:.62em}
+  .tv #kitPanel .kit-stat {padding-block:.14em}
+  .tv #kitPanel .kit-cost {min-height:2.1em}
+  .tv #kitPanel .kit>svg {width:2.77em;margin-bottom:.46em}
+  .tv #panel #kitPanel p,.tv #panel #kitPanel .camp-actions {margin-top:.63em}
+  .tv #modal:has(.relic-inventory,.relic-report) {width:min(47em,92vw)}
+  .tv #panel:has(.relic-inventory,.relic-report) {
+    display:grid;grid-template-columns:1fr 1fr;column-gap:1.6em;
+  }
+  .tv #panel:has(.relic-inventory,.relic-report)>:not(.stat) {grid-column:1/-1}
+  .tv #panel:has(.relic-report)>.stat:nth-of-type(3):has(+ .bag) {grid-column:1/-1}
+  .tv #panel:has(.relic-inventory)>.bag {grid-row:4}
+  .tv #panel:has(.relic-inventory,.relic-report)>.stat {padding-block:.3em}
+  .tv #panel:has(.relic-inventory,.relic-report)>.bag {margin-block:.63em}
+  .tv #panel:has(.relic-inventory,.relic-report)>p {margin:.31em 0}
+  .tv #panel .relic-inventory,.tv #panel .relic-report,.tv #panel:has(.relic-report) .debrief {margin-block:.43em}
+  .tv #panel .relic-inventory {padding-top:.49em}
+  .tv #panel .relic-item {margin-bottom:.37em}
+  .tv #panel:has(.relic-inventory,.relic-report) .item {padding-block:.36em}
+}
+@media(min-width:870px) and (min-height:540px) and (max-height:585px){
+  .tv #kitPanel .kit>svg {width:2.2em}
+  .tv #kitPanel .kit-stat {padding-block:.04em}
+  .tv #panel:has(#kitPanel,#nightBook,.relic-report,.relic-inventory) .panel-head small {display:none}
+  .tv #panel:has(#kitPanel,#nightBook,.relic-report,.relic-inventory) .panel-head svg {width:2em}
+  .tv #panel:has(#kitPanel,#nightBook,.relic-report,.relic-inventory) .panel-head h2 {font-size:1.5em}
+  .tv #panel:has(.relic-inventory,.relic-report)>.bag {margin-block:.27em}
+  .tv #panel:has(.relic-inventory,.relic-report)>.stat {padding-block:.17em}
+  .tv #panel #nightBook .book-slot {padding-block:.27em}
+}
+@media(max-width:670px){
+  #kitPanel .camp-actions {flex-wrap:wrap;gap:.55em}
+  #kitPanel .camp-actions #openBook {flex-basis:100%}
+  #panel .book-slot {padding:.6em .35em;gap:.26em;font-size:.86em;flex-direction:column}
+  #panel .book-slot b {position:absolute;top:.4em;right:.42em}
+  .relic-grid {gap:.58em}
+  .relic-footer {flex-wrap:wrap;gap:.5em}
+  .relic-line {font-size:.9em;flex-wrap:wrap;gap:.35em}
+  #panel .relic-card {gap:.24em;padding:.72em .45em}
+  #panel .relic-card strong {font-size:1.05em}
+}
+@media(max-width:550px){
+  #modal:has(#relicPanel,#nightBook) {padding:1.08em}
+  #relicPanel .relic-grid {grid-template-columns:1fr}
+  #panel .relic-card {
+    display:grid;min-height:0;grid-template-columns:3.2em auto 1fr auto;
+    gap:.25em .56em;text-align:left;padding:.8em .75em;
+  }
+  .relic-card svg {grid-row:1/3;grid-column:1;width:2.87em;margin:auto}
+  .relic-card .relic-effect {grid-column:2/-1;font-size:.96em}
+  .relic-card .relic-flag {margin:0}
+  #panel .relic-quote {margin-bottom:.7em}
+  #panel .relic-footer {margin-top:.7em}
+}
+@media(max-height:560px) and (min-width:551px){
+  #modal:has(#relicPanel,#nightBook) {padding-block:.87em}
+  #panel:has(#relicPanel,#nightBook) .panel-head {margin-bottom:.6em;padding-bottom:.5em}
+  #panel:has(#relicPanel,#nightBook) .panel-head small {display:none}
+  #panel .relic-card {min-height:0;padding:.43em .72em;gap:.3em}
+  .relic-card svg {width:2.4em;margin:0}
+  #panel .book-slot {padding-block:.36em}
+  .book-slot svg {width:1.62em}
+  .relic-footer,#pageDetail {margin-top:.7em}
+  #panel .relic-quote {margin-bottom:.64em;padding-block:.43em}
+}
+
+#panel #claimRelic{display:flex;width:100%;margin:0 0 .65em}
+@media(max-width:550px){
+ #panel .relic-card .relic-flag{grid-column:2/-1;line-height:1.42}
+ #panel .relic-card strong{grid-column:3/-1}
+}

@@ -1,0 +1,67 @@
+狱火情书  /  LOVE INFERNO
+Game credits and redistribution notes
+
+凛  RIN     26    Heavy gunner
+月  TSUKI   27    Swordswoman
+
+两名角色均为原创成年职业猎手。角色的服饰以礼服军装为基础。
+角色设定图、标题和结局插画、对话立绘、战斗头像与剑阵插画采用生成式图像工具制作。
+网页插画版使用双人立绘和表情差分。
+场景、怪物、枪械、界面装饰和特效由项目代码绘制。标题与前两关的配乐按分部乐谱编排，
+使用管弦乐、电吉他、贝斯和鼓组实录采样。其他曲目使用 ACE-Step 1.5 生成
+器乐素材并剪辑、混音和处理母带。音效使用 CC0 录音和程序合成。
+项目的代码、文字、设计和美术制作使用了 AI 辅助。
+
+This game follows two original adult hunters. Generative image tools were used
+for the character sheets, key art, ending illustration, dialogue portraits,
+combat avatar and sword cut-in. The illustrated Web edition uses portraits and expression cels. Environments,
+creatures, weapons, interface ornaments and VFX are drawn in code.
+The title and first two arenas use original instrumental scores arranged
+with sampled orchestral sections, guitars, bass, piano and drums. Other cues
+include ACE-Step 1.5 instrumentals edited for game loops and mastered in house. Effects mix synthesis and CC0 recording excerpts.
+Development, writing, design and production used AI assistance.
+
+CC0 recordings from OpenGameArt
+Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney, zer0_sol, StarNinjas,
+Independent.nu (archived by qubodup), kurt and artisticdude. For links, see the
+source edition in tools/sound/SFX.md. https://creativecommons.org/publicdomain/zero/1.0/
+Music generation    https://github.com/ace-step/ACE-Step-1.5
+
+Music samples
+Drum samples provided by DrumGizmo.org.
+MuldjordKit by Lars Muldjord, FreePats stereo adaptation by Roberto
+(https://github.com/freepats/muldjordkit), CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+Cropped, resampled, sequenced and mixed.
+CC0 instruments by Versilian Studios (VSCO 2 CE), FreePats (Electric
+Guitar FSBS) and Andrea Biasior (Yamaha RBX bass).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Runtime and fonts
+Godot Engine 4.7.2. See licenses/Godot.txt in game packages for the MIT
+license and notices for third-party libraries. https://godotengine.org/license/
+Smiley Sans 2.0.1 by atelierAnchor, https://github.com/atelier-anchor/smiley-sans
+Noto Serif SC, Barlow Condensed and Cinzel via Fontsource. SIL Open Font License
+texts are included under licenses in game packages and game/assets in source.
+Compact exports use OFL subsets of Smiley Sans, Noto Serif SC, ZCOOL
+KuaiLe and Resource Han Rounded CN. Their internal family names are
+Inferno Slant, Inferno Serif, Inferno Pop and Inferno Rounded respectively.
+
+No third-party game or anime assets are bundled. This notice does not establish
+a public license for the game or its characters. If redistributing the project
+or raw assets, keep the applicable third-party notices and check the terms of
+the generating services and the account used at creation time.
+
+Collection & rewards / 藏品和奖励界面
+ZCOOL KuaiLe, copyright 2018 The ZCOOL KuaiLe Project Authors.
+Resource Han Rounded CN Bold (subset), copyright 2018–2019 Cyano Hao.
+Portions copyright 2014, 2015, 2018 Adobe.
+Fredoka, copyright 2016 The Fredoka Project Authors.
+These fonts are distributed under SIL OFL 1.1. See licenses/ for details.
+
+Optional Chinese gear titles / 装备标题字体
+ZCOOL QingKe HuangYou, copyright 2018 The ZCOOL QingKe HuangYou Project Authors.
+ZCOOL XiaoWei, copyright 2018 The ZCOOL XiaoWei Project Authors.
+Ma Shan Zheng, copyright 2018 The Ma Shan Zheng Project Authors.
+Chinese UI subsets from google/fonts. SIL Open Font License 1.1.
+See licenses/ for the individual notices.

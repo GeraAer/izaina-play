@@ -1,0 +1,94 @@
+.descent {
+  min-height: 100svh;
+  --content: min(91vw, 1450px);
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(110deg, #240c1bc9, #2e0c1ccb 33%, #0d0812ed 79%),
+    url("../../assets/inferno.svg") center 40% / cover no-repeat,
+    #150d19;
+}
+.mast { border-bottom: 1px solid #ffd6ba38 }
+.back { margin-left: auto; font-size: .95rem }
+main {
+  width: var(--content);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(34px, 6vh, 120px);
+}
+.intro { transform: translateY(-5%) }
+h1 { margin: 0 -4% 30px }
+h1 img { width: 100%; height: auto }
+.intro p { font-size: clamp(1rem, 1.36vw, 1.4rem); line-height: 1.75; margin: 24px 0 12px; text-wrap: pretty }
+.intro .status { font-size: .93rem; color: #e4bbc2; margin-top: 14px }
+figure { min-width: 0; margin: 0 }
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 16px 56px #07000b88, 0 0 0 1px #f4bea354;
+  background: #190c14;
+}
+video { width: 100%; height: auto; aspect-ratio: 16/9 }
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  padding: .79em 1.8em .8em 1.4em;
+  gap: .48em;
+  color: #2d0614;
+  font-weight: 760;
+  font-size: clamp(1rem,1.2vw,1.35rem);
+  background: #fff3d6;
+  transform: translate(-50%, -50%) skew(-9deg);
+  box-shadow: 5px 5px #e11645, 10px 11px 20px #12071488;
+  white-space: nowrap;
+}
+.play svg { color: #d52042; width: 1.6em }
+.play:hover { background: #ffdb8e }
+.choices { display: flex; gap: 2%; margin: 1.35rem 0 .92rem }
+.choices a {
+  position: relative;
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 3%;
+  padding: .5rem 0; min-height: 48px;
+  border-bottom: 2px solid #72404e;
+  font-size: clamp(.78rem, 1vw, 1.08rem);
+  color: #f3d3d1; font-weight: 620;
+}
+.choices a[aria-current], .choices a:hover { border-bottom-color: #ffcf79; color: #ffe4a4 }
+.choices a[aria-current]::after {
+  content: ""; position: absolute; left: calc(50% - 6px); bottom: -1px;
+  border: solid transparent; border-width: 0 6px 6px; border-bottom-color: #ffcf79;
+}
+.choices img { width: 49%; height: auto; filter: drop-shadow(3px 5px 0 #12051096) }
+figcaption { min-height: 3.3em; font-size: clamp(.92rem,1.2vw,1.12rem); line-height: 1.59; color: #fbece6 }
+@media (max-width: 1050px) {
+  .choices a { flex-direction: column; padding-bottom: .8rem; font-size: .93rem }
+  .choices img { width: 72%; max-width: 118px }
+}
+@media (max-width: 840px) {
+  main { display: block; max-width: 650px; padding-block: 22px 34px }
+  .intro { display: grid; grid-template-columns: 36% 1fr; gap: 5px 5%; transform: none; align-items: center; margin-bottom: 28px }
+  h1 { margin: 0; grid-row: span 2 }
+  .intro p { font-size: .96rem; margin: 0; line-height: 1.52 }
+  .intro .status { margin: 0; font-size: .8rem }
+  .mast { gap: 16px }
+}
+@media (max-width: 490px) {
+  .intro { grid-template-columns: 47% 1fr; margin-bottom: 18px; gap: 10px 4% }
+  h1 { grid-row: 1 }
+  .intro .status { grid-column: 2; grid-row: 1; font-size: .81rem }
+  .intro p:not(.status) { grid-column: span 2 }
+  .mast { min-height: 60px; gap: 12px }
+  .brand { font-size: .89rem; gap: 5px }
+  .brand img { width: 27px }
+  .choices { margin-top: .7rem }
+  .choices a { font-size: .8rem }
+  .choices img { width: 89% }
+  .play { font-size: .88rem; padding: .65em 1.15em }
+}
